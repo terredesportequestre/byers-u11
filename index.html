@@ -124,7 +124,7 @@ const players = [
 // 2. Dans "API Keys", copie ta Master Key et colle-la ci-dessous
 // 3. Lance la page une première fois : un BIN sera créé automatiquement
 const JSONBIN_API_KEY = '$2a$10$kdPyPPCGCERxCeIUIReLW.1tp9YFNTGPiv15.EQmTHsElrP5dlmja';
-let BIN_ID = localStorage.getItem('byers_bin_id') || null;
+let BIN_ID = '69cece8faaba882197bc50ef';
 // ──────────────────────────────────────────────────────────────
 
 let saveTimeout = null;
@@ -153,15 +153,7 @@ async function persistData() {
     if (!JSONBIN_API_KEY || JSONBIN_API_KEY === 'COLLE_TA_MASTER_KEY_ICI') return;
     try {
       if (!BIN_ID) {
-        // Création du BIN la première fois
-        const res = await fetch('https://api.jsonbin.io/v3/b', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Master-Key': JSONBIN_API_KEY, 'X-Bin-Name': 'byers-u11' },
-          body: JSON.stringify(buildPayload())
-        });
-        const json = await res.json();
-        BIN_ID = json.metadata.id;
-        localStorage.setItem('byers_bin_id', BIN_ID);
+        console.warn('BIN_ID non défini.');
       } else {
         await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
           method: 'PUT',
